@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://milesofindia.online/sitemap-index.xml
