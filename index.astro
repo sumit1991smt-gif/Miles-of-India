@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FuelCalculator from "../../components/FuelCalculator.astro";
+import TripBudgetCalculator from "../../components/TripBudgetCalculator.astro";
+---
+<BaseLayout title="Road Trip Calculators | Fuel Cost & Trip Budget | MilesOfIndia" description="Free India road-trip calculators to estimate fuel costs and split trip expenses.">
+<section class="container-page py-14"><p class="eyebrow">Free planning tools</p><h1 class="mt-3 text-4xl font-black">Road-trip calculators</h1><p class="mt-4 max-w-2xl leading-7 text-[#5f716c]">Use these simple estimates to prepare a starting budget. Enter current local fuel prices and realistic mileage for your vehicle.</p>
+<div class="mt-9 grid gap-6 lg:grid-cols-2"><FuelCalculator /><TripBudgetCalculator /></div>
+<p class="mt-6 text-sm leading-6 text-[#5f716c]">These tools run in your browser. They do not fetch live fuel prices or toll rates. Confirm current rates and vehicle-specific charges before travel.</p></section>
+</BaseLayout>

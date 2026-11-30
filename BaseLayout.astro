@@ -1,0 +1,105 @@
+---
+import "../styles/global.css";
+const {
+  title = "Miles of India | Plan Smart. Drive More.",
+  description = "Plan Indian road trips with our Trip Calculator, Fuel Cost Estimator, Trip Budget Planner, and upcoming highway route guides.",
+  canonical,
+  type = "website"
+} = Astro.props;
+const site = "https://milesofindia.online";
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).toString();
+const logoUrl = new URL("/images/logo.png", site).toString();
+---
+<!doctype html>
+<html lang="en-IN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#123c35" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Miles of India" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={logoUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={logoUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <slot name="head" />
+  </head>
+  <body class="selection:bg-[#f2b84b]/30">
+    <header class="sticky top-0 z-40 border-b border-[#e6e8e1]/80 bg-white/85 backdrop-blur-xl">
+      <div class="container-page flex items-center justify-between gap-4 py-3.5">
+        <a href="/" class="flex items-center gap-3 no-underline">
+          <img src="/images/logo.webp" alt="Miles of India logo" width="40" height="40" loading="eager" decoding="sync" class="h-10 w-10 rounded-xl object-cover shadow-sm" />
+          <span>
+            <span class="font-display block text-lg font-extrabold tracking-tight text-[#123c35]">Miles of India</span>
+            <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#74827d]">milesofindia.online</span>
+          </span>
+        </a>
+        <nav class="hidden items-center gap-7 text-sm font-semibold text-[#132a26] md:flex" aria-label="Main navigation">
+          <a class="transition hover:text-[#a56d12]" href="/">Home</a>
+          <a class="transition hover:text-[#a56d12]" href="/routes/">Road Trips</a>
+          <a class="transition hover:text-[#a56d12]" href="/calculators/">Trip Calculator</a>
+          <a class="transition hover:text-[#a56d12]" href="/about/">About Us</a>
+          <a class="transition hover:text-[#a56d12]" href="/disclaimer/">Disclaimer</a>
+        </nav>
+        <a href="/calculators/" class="btn-primary text-sm shadow-sm">Plan a Trip</a>
+      </div>
+      <nav class="container-page flex gap-5 overflow-x-auto pb-3 text-xs font-semibold text-[#5a6e69] md:hidden" aria-label="Mobile navigation">
+        <a href="/" class="shrink-0 text-[#123c35]">Home</a>
+        <a href="/routes/" class="shrink-0">Road Trips</a>
+        <a href="/calculators/" class="shrink-0">Trip Calculator</a>
+        <a href="/about/" class="shrink-0">About Us</a>
+        <a href="/disclaimer/" class="shrink-0">Disclaimer</a>
+      </nav>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="mt-16 bg-[#0c2924] py-12 text-white">
+      <div class="container-page grid gap-8 md:grid-cols-4">
+        <div class="md:col-span-2">
+          <a href="/" class="inline-flex items-center gap-3 no-underline">
+            <img src="/images/logo.webp" alt="Miles of India logo" width="40" height="40" loading="eager" decoding="sync" class="h-10 w-10 rounded-xl object-cover shadow-sm" />
+            <span class="font-display text-xl font-extrabold text-white">Miles of India</span>
+          </a>
+          <p class="mt-3 max-w-sm text-sm leading-6 text-white/70">
+            Practical road-trip planning for journeys across India. Trip calculators, highway checklists, and route guides at milesofindia.online.
+          </p>
+          <p class="mt-3 text-sm font-semibold text-[#f2b84b]">Plan Smart. Drive More.</p>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/90">Explore</h2>
+          <ul class="mt-3 space-y-2 text-sm text-white/75">
+            <li><a href="/" class="hover:text-[#f2b84b]">Home</a></li>
+            <li><a href="/routes/" class="hover:text-[#f2b84b]">Road Trips</a></li>
+            <li><a href="/calculators/" class="hover:text-[#f2b84b]">Trip Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/90">Legal &amp; Info</h2>
+          <ul class="mt-3 space-y-2 text-sm text-white/75">
+            <li><a href="/about/" class="hover:text-[#f2b84b]">About Us</a></li>
+            <li><a href="/disclaimer/" class="hover:text-[#f2b84b]">Disclaimer</a></li>
+            <li><a href="/privacy-policy/" class="hover:text-[#f2b84b]">Privacy Policy</a></li>
+            <li><a href="/terms/" class="hover:text-[#f2b84b]">Terms &amp; Conditions</a></li>
+            <li><a href="/contact/" class="hover:text-[#f2b84b]">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container-page mt-10 border-t border-white/15 pt-5 text-xs text-white/55">
+        © {new Date().getFullYear()} Miles of India (milesofindia.online). Route conditions, tolls and fuel prices can change—verify before departure.
+      </div>
+    </footer>
+  </body>
+</html>
